@@ -39,6 +39,7 @@ function Card(elements: CardElement) {
                             {badges}
                         </div>
                     <div className="card-actions justify-end">
+                        {/* TODO MODIFIER LE HREF PAR <Link /> */}
                         <a href={elements.button_link} target="_blank" rel="noopener noreferrer">
                             <button className="btn border border-white/15 bg-slate-200/10 text-slate-100 shadow-none backdrop-blur-md hover:bg-slate-200/20">
                                 <img
