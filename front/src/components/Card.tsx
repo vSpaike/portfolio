@@ -20,10 +20,10 @@ function Card(elements: CardElement) {
     
     return (
         
-        <div className="card relative min-h-130 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-b from-slate-900/60 via-slate-950/45 to-black/55 text-base-100 shadow-[0_10px_45px_rgba(15,23,42,0.65)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_14px_55px_rgba(56,189,248,0.22)]">
+        <div className="card relative min-h-[34rem] w-full overflow-hidden rounded-3xl border border-white/10 bg-linear-to-b from-slate-900/60 via-slate-950/45 to-black/55 text-base-100 shadow-[0_10px_45px_rgba(15,23,42,0.65)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_14px_55px_rgba(56,189,248,0.22)]">
                 <div className="pointer-events-none absolute -left-20 -top-20 h-52 w-52 rounded-full bg-cyan-300/10 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-24 -right-24 h-56 w-56 rounded-full bg-indigo-300/10 blur-3xl" />
-                <figure className="relative h-48 overflow-hidden border-b border-white/10">
+                <figure className="relative h-56 overflow-hidden border-b border-white/10">
                     <img
                     src={elements.img}
                     alt={elements.alt_img}
@@ -31,7 +31,7 @@ function Card(elements: CardElement) {
                     <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-slate-950/10 to-cyan-200/10" />
                 </figure>
                 <div className="card-body relative gap-4">
-                    <h2 className="card-title text-xl font-semibold tracking-wide text-slate-100"> {elements.title} </h2>
+                    <h2 className="card-title min-h-14 items-start text-lg leading-snug font-semibold tracking-wide text-slate-100"> {elements.title} </h2>
                         <p className="rounded-2xl border border-white/12 bg-slate-950/35 p-4 text-sm leading-relaxed text-slate-200/90 shadow-inner shadow-black/20">
                             {elements.description}
                         </p>
