@@ -5,6 +5,8 @@ import './main.css'
 import Home from './pages/Home.tsx'
 import Projects from './pages/Project.tsx'
 import Contact from './pages/Contact.tsx'
+import NotFound from './pages/NotFound.tsx'
+import About from './pages/About.tsx'
 
 createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
@@ -12,6 +14,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
 )

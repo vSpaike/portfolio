@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Popup } from 'reactjs-popup';
-import profileImage from '../assets/portfolio_img.jpg';
+import profileImage from '../assets/sid.png';
 
 type PopUpProps = {
     isOpen: boolean;
@@ -78,7 +78,7 @@ function PopUp({ isOpen, onClose }: PopUpProps) {
                         </h2>
                     </div>
                     <p className="mt-5 w-full text-base leading-relaxed text-neutral-300">
-                        lorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsum
+                        Voici mon terrain de jeu, n'hésitez pas à explorer ou simplement profiter de l'animation 
                     </p>
                 </div>
                 <div className="relative flex justify-center pb-6">

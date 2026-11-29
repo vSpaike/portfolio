@@ -1,5 +1,6 @@
-import img_Portfolio from "../assets/portfolio_img.jpg"
-import img_Button from "../assets/github-icon.svg"
+import img_Portfolio from "../assets/projects/logo_proj/portfolio_img.jpg"
+import img_Button_Github from "../assets/projects/btn/img_Button_Github.svg"
+import img_Button_damy from "../assets/projects/btn/img_Button_Damy.svg"
 
 import Background from "../components/Background"
 import BackArrow from "../components/BackArrow"
@@ -13,46 +14,52 @@ function Projects(){
             particlesInteractive={false}
             />
             <BackArrow />
-            <NavBar />
+            <NavBar placement="panel" />
             <div className="absolute inset-6 backdrop-blur-sm border border-white/10 rounded-xl shadow-xl overflow-y-auto p-6
             ">
-                <h2 className="flex justify-center text-2xl text-white ">Mes projets</h2>
-                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-2">
+                <h2 className="flex justify-center text-4xl text-cyan-200/80 ">Mes projets</h2>
+                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-20 p-6 sm:p-10 lg:grid-cols-2">
                     <Card 
                         img={img_Portfolio}
-                        img_button={img_Button}
-                        description=""
-                        title="Conception d’une plateforme web sur une infrastructure auto-hébergée"
-                        list_badge={['test','deux']}
+                        img_button={img_Button_damy}
+                        description="Création d'une infrastructure from scratch, avec la mise en place de pipeline ci/cd 
+                        pour assurer la scalabilté du site, décomposé sous forme de micro-services."
+                        title="Conception d’une plateforme web et mise en place d'une infrastructure auto-hébergée"
+                        list_badge={['React (Typescript)','Tailwind CSS', "Javascript", "Vite.js","Docker (Swarm)","PostgreSQL", "Pipeline CI/CD"]}
                         button_link="https://github.com/vSpaike/multi-agents-pentest"
+                        button_enable={false}
                     />
                     
                     <Card 
                         img={img_Portfolio}
-                        img_button={img_Button}
-                        description=""
-                        title="Multi-Agent pentest (en cours)"
-                        list_badge={['test','deux']}
+                        img_button={img_Button_Github}
+                        description="Prototypage en équipe des possibilités d'utiliser des agents autonome pour aider un pentester pendant sa tâche.
+                        Deux méthodes testé, la première avec n8n dans un container et la seconde avec Langraph. "
+                        title="Multi-Agent pentest"
+                        list_badge={["Python (Langraph, LangChain)", "n8n"]}
                         button_link="https://github.com/vSpaike/multi-agents-pentest"
+                        button_enable={true}
                     />
 
                     <Card 
                         img={img_Portfolio}
-                        img_button={img_Button}
-                        description=""
+                        img_button={img_Button_Github}
+                        description="Site sur le quel vous vous trouvez."
                         title="Portfolio"
-                        list_badge={['test','deux']}
+                        list_badge={['React (Typescript)','Tailwind CSS', "Vite.js","Docker"]}
                         button_link="https://github.com/vSpaike/portfolio"
+                        button_enable={true}
                     />
 
                     <Card 
                         img={img_Portfolio}
                         alt_img="Blockchain"
-                        img_button={img_Button}
-                        description=""
-                        title="Todo list blockchain"
-                        list_badge={['test','deux']}
+                        img_button={img_Button_Github}
+                        description="Mise en place avec truffle d'une todo liste sur la blockchain Ethereum ou chaque action est  régis par un montant de crypto monnaie "
+                        title="Todo list blockchain Ethereum"
+                        list_badge={['Solidity','React (Typescript)','Tailwind CSS', "Vite.js"]}
                         button_link="https://github.com/vSpaike/blockchain-todo-list"
+                        button_enable={true}
                     />
                 </div>
             </div>

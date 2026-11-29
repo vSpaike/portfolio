@@ -18,30 +18,30 @@ function BackgroundWithStar({onOpenPopup}: {onOpenPopup: () => void;}) {
           position: [0.5, -1.5, -3],
           size: 36,
           title: "À propos",
-          onClick: () => navigate("/contact"),
+          onClick: () => navigate("/about"),
           background: "rgba(210,200,190,1) 0%, rgba(173,163,152,0.95) 45%, rgba(120,112,102,0.45) 75%, rgba(120,112,102,0) 100%"
         },
         {
           // Orange
           position: [-2, -0.6, 3],
           size: 48,
-          title: "Projects",
+          title: "Projets",
           onClick: () => navigate("/projects"),
           background: "rgba(240,210,140,1) 0%, rgba(214,176,108,0.95) 45%, rgba(168,130,76,0.5) 75%, rgba(168,130,76,0) 100%"
         },
         {
-          // Orange
+          // Bleu
           position: [1.3, 0.2, 6],
           size: 52,
-          title: "Terre",
+          title: "Popup présentation",
           onClick: onOpenPopup,
           background: "rgba(78,148,255,1) 0%, rgba(58,124,224,0.95) 35%, rgba(74,178,109,0.65) 65%, rgba(74,178,109,0) 100%"        
         },
         {
-          // Contact
+          // Rouge
           position: [-5, 2.3, -10],
           size: 42,
-          title: "Mars",
+          title: "Contact",
           onClick: () => navigate("/contact"),
           background: "rgba(218,107,77,1) 0%, rgba(192,83,56,0.95) 45%, rgba(143,52,36,0.5) 75%, rgba(143,52,36,0) 100%"
         }
