@@ -62,7 +62,7 @@ function Contact(){
             particlesInteractive={false}
             />
             <BackArrow />
-            <NavBar />
+            <NavBar placement="panel" />
             <div className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 shadow-2xl backdrop-blur-md text-white">
                 <h2 className="mb-2 text-center text-2xl font-semibold tracking-tight text-white">
                     Contact
