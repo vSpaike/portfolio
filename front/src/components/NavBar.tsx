@@ -1,5 +1,8 @@
+import { AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import Language from './Language';
+import Transition from './Transition';
 
 
 type BurgerMenuProps = {
@@ -37,15 +40,21 @@ function BurgerMenu({ placement = 'home' }: BurgerMenuProps) {
           }`}
         />
       </button>
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 bg-black/90 flex flex-col items-center justify-center gap-8">
-          <a href="/" className="text-white text-3xl hover:text-primary">Accueil</a>
-          <a href="projects" className="text-white text-3xl hover:text-primary">Projets</a>
-          <a href="contact" className="text-white text-3xl hover:text-primary">Contact</a>
-          <a href="/about" className="text-white text-3xl hover:text-primary">À propos</a>
-          <Language />
-        </div>
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <Transition
+            key="navbar-menu"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-black/90"
+            direction="right"
+          >
+            <Link to="/" className="text-white text-3xl hover:text-primary">Accueil</Link>
+            <Link to="/projects" className="text-white text-3xl hover:text-primary">Projets</Link>
+            <Link to="/contact" className="text-white text-3xl hover:text-primary">Contact</Link>
+            <Link to="/about" className="text-white text-3xl hover:text-primary">À propos</Link>
+            <Language />
+          </Transition>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

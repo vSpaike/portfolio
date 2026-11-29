@@ -3,6 +3,7 @@
 import Background from "../components/Background";
 import BackArrow from "../components/BackArrow";
 import NavBar from "../components/NavBar";
+import Transition from "../components/Transition";
 
 const skills = [
   "Python (script)",
@@ -36,6 +37,7 @@ function About() {
       <BackArrow />
       <NavBar placement="panel" />
 
+      <Transition className="absolute inset-0">
       <main className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 text-white shadow-2xl backdrop-blur-md sm:p-8">
         <div className="mx-auto max-w-5xl">
           <header className="mx-auto mb-12 max-w-2xl text-center">
@@ -106,6 +108,7 @@ function About() {
             </section>
         </div>
       </main>
+      </Transition>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Background from '../components/Background';
 import NavBar from '../components/NavBar';
 import PopUp from '../components/PopUp';
+import Transition from '../components/Transition';
 
 function BackgroundWithStar({onOpenPopup}: {onOpenPopup: () => void;}) {
   const navigate = useNavigate();
@@ -68,7 +69,9 @@ function Home(){
       />
       <PopUp isOpen={isPopupOpen} onClose={handleClosePopup} />
       <div className="relative z-20">
-        <a className="text-white px-4 inline-block py-5 text-2xl hover:text-gray-400" href="./">vSpyke</a>
+        <Transition>
+          <a className="text-white px-4 inline-block py-5 text-2xl hover:text-gray-400" href="./">vSpyke</a>
+        </Transition>
         <NavBar />
       </div>
     </div>

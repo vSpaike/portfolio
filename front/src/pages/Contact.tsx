@@ -4,6 +4,7 @@ import HCaptcha from "@hcaptcha/react-hcaptcha"
 import Background from "../components/Background"
 import BackArrow from "../components/BackArrow"
 import NavBar from "../components/NavBar"
+import Transition from "../components/Transition"
 
 function InputMail(){
     return(
@@ -114,6 +115,7 @@ function Contact(){
             />
             <BackArrow />
             <NavBar placement="panel" />
+            <Transition className="absolute inset-0">
             <div className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 shadow-2xl backdrop-blur-md text-white">
                 <h2 className="tracking-[0.13em] mb-2 text-center text-4xl font-semibold text-cyan-200/80">
                     Contact
@@ -160,7 +162,8 @@ function Contact(){
                         {result}
                     </p>
                 </form>
-                </div>
+            </div>
+            </Transition>
             </div>
         </>
     )

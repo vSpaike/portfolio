@@ -17,6 +17,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "flowbite-react": "^0.12.17",
+    "framer-motion": "^14.14.0",
     "iconoir-react": "^7.11.0",
     "lucide-react": "^1.8.0",
     "ogl": "^1.0.11",

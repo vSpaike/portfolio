@@ -6,6 +6,7 @@ import Background from "../components/Background"
 import BackArrow from "../components/BackArrow"
 import NavBar from "../components/NavBar"
 import Card from "../components/Card"
+import Transition from "../components/Transition"
 
 function Projects(){
     return (
@@ -15,6 +16,7 @@ function Projects(){
             />
             <BackArrow />
             <NavBar placement="panel" />
+            <Transition className="absolute inset-0">
             <div className="absolute inset-6 backdrop-blur-sm border border-white/10 rounded-xl shadow-xl overflow-y-auto p-6
             ">
                 <h2 className="flex justify-center text-4xl font-semibold tracking-[0.13em] text-cyan-200/80 mb-2">Mes projets</h2>
@@ -64,6 +66,7 @@ function Projects(){
                     />
                 </div>
             </div>
+            </Transition>
         </div>       
     )
 }
