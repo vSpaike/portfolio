@@ -22,8 +22,8 @@ function Projects(){
                     <Card 
                         img={img_Portfolio}
                         img_button={img_Button_damy}
-                        description="Création d'une infrastructure from scratch, avec la mise en place de pipeline ci/cd 
-                        pour assurer la scalabilté du site, décomposé sous forme de micro-services."
+                        description="Développement d'une plateforme web basée sur une architecture microservices, déployée 
+                        sur une infrastructure auto-hébergée conçue de zéro avec des pipelines CI/CD pour en garantir la scalabilité."
                         title="Conception d’une plateforme web et mise en place d'une infrastructure auto-hébergée"
                         list_badge={['React (Typescript)','Tailwind CSS', "Javascript", "Vite.js","Docker (Swarm)","PostgreSQL", "Pipeline CI/CD"]}
                         button_link="https://github.com/vSpaike/multi-agents-pentest"
@@ -33,8 +33,9 @@ function Projects(){
                     <Card 
                         img={img_Portfolio}
                         img_button={img_Button_Github}
-                        description="Prototypage en équipe des possibilités d'utiliser des agents autonome pour aider un pentester pendant sa tâche.
-                        Deux méthodes testé, la première avec n8n dans un container et la seconde avec Langraph. "
+                        description="Prototypage en équipe d'agents autonomes destinés à assister les pentesters dans leurs 
+                        audits. Comparaison de deux approches techniques : une orchestration via n8n conteneurisé et un 
+                        développement sous LangGraph."
                         title="Multi-Agent pentest"
                         list_badge={["Python (Langraph, LangChain)", "n8n"]}
                         button_link="https://github.com/vSpaike/multi-agents-pentest"
@@ -44,7 +45,7 @@ function Projects(){
                     <Card 
                         img={img_Portfolio}
                         img_button={img_Button_Github}
-                        description="Site sur le quel vous vous trouvez."
+                        description="Site personnel conçu pour présenter mes projets et compétences techniques."
                         title="Portfolio"
                         list_badge={['React (Typescript)','Tailwind CSS', "Vite.js","Docker"]}
                         button_link="https://github.com/vSpaike/portfolio"
@@ -55,8 +56,8 @@ function Projects(){
                         img={img_Portfolio}
                         alt_img="Blockchain"
                         img_button={img_Button_Github}
-                        description="Mise en place avec truffle d'une todo liste sur la blockchain Ethereum ou chaque action est  régis par un montant de crypto monnaie "
-                        title="Todo list blockchain Ethereum"
+                        description="Développement d'une liste de tâches décentralisée sur la blockchain Ethereum via Truffle, intégrant des smart contracts où chaque interaction nécessite une transaction en cryptomonnaie."
+                        title="Application décentralisée (dApp) – Todo List"
                         list_badge={['Solidity','React (Typescript)','Tailwind CSS', "Vite.js"]}
                         button_link="https://github.com/vSpaike/blockchain-todo-list"
                         button_enable={true}
