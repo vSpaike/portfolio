@@ -39,7 +39,7 @@ function About() {
       <main className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 text-white shadow-2xl backdrop-blur-md sm:p-8">
         <div className="mx-auto max-w-5xl">
           <header className="mx-auto mb-12 max-w-2xl text-center">
-            <p className="mb-2 text-4xl uppercase tracking-[0.28em] text-cyan-200/80">
+            <p className="font-semibold mb-2 text-4xl uppercase tracking-[0.13em] text-cyan-200/80">
               À propos
             </p>
             <p className="mt-6 leading-relaxed text-slate-300">

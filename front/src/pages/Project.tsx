@@ -17,7 +17,7 @@ function Projects(){
             <NavBar placement="panel" />
             <div className="absolute inset-6 backdrop-blur-sm border border-white/10 rounded-xl shadow-xl overflow-y-auto p-6
             ">
-                <h2 className="flex justify-center text-4xl text-cyan-200/80 ">Mes projets</h2>
+                <h2 className="flex justify-center text-4xl font-semibold tracking-[0.13em] text-cyan-200/80 mb-2">Mes projets</h2>
                 <div className="mx-auto grid max-w-5xl grid-cols-1 gap-20 p-6 sm:p-10 lg:grid-cols-2">
                     <Card 
                         img={img_Portfolio}
