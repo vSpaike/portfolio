@@ -6,15 +6,22 @@ services:
     container_name: nginx_portfolio
     restart: unless-stopped
     ports:
-      80:80
-      443:443
-
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./front/nginx/certbot/conf:/etc/letsencrypt
+      - ./front/nginx/certbot/www:/var/www/certbot
+      - ./front/nginx/certbot/scripts/nginx-reload.sh:/scripts/nginx-reload.sh:ro
+    entrypoint: ["/bin/sh", "/scripts/nginx-reload.sh"]
 
   certbot:
     depends_on:
       - nginx
-    images: certbot/certbot
+    image: certbot/certbot
     container_name: certbot_portfolio
-    volumes: 
+    restart: unless-stopped
+    volumes:
       - ./front/nginx/certbot/conf:/etc/letsencrypt
       - ./front/nginx/certbot/www:/var/www/certbot
+      - ./front/nginx/certbot/scripts/certbot-renew.sh:/scripts/certbot-renew.sh:ro
+    entrypoint: ["/bin/sh", "/scripts/certbot-renew.sh"]
