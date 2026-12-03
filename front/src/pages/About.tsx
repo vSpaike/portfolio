@@ -3,23 +3,23 @@
 import Background from "../components/Background";
 import BackArrow from "../components/BackArrow";
 import NavBar from "../components/NavBar";
-import Transition from "../components/Transition";
+import { useTranslation } from 'react-i18next';
 
 const skills = [
-  "Python (script)",
-  "Java",
-  "JavaScript",
-  "TypeScript (React)",
-  "(Bases) Ansible & Terraform"
-];
+  'about.skills.python',
+  'about.skills.java',
+  'about.skills.javascript',
+  'about.skills.typescript',
+  'about.skills.automation',
+] as const;
 
 const infrastructure = [
-  "Docker & Conteneurisation",
-  "Adrministration serveur linux",
-  "Services auto-hébergés",
-  "Configuration et sécurité du réseau",
-  "Pipelines CI/CD"
-];
+  'about.infrastructure.containers',
+  'about.infrastructure.linux',
+  'about.infrastructure.selfHosted',
+  'about.infrastructure.network',
+  'about.infrastructure.cicd',
+] as const;
 
 function SkillBadge({ label }: { label: string }) {
   return (
@@ -31,21 +31,22 @@ function SkillBadge({ label }: { label: string }) {
 }
 
 function About() {
+    const { t } = useTranslation();
   return (
     <div className="relative min-h-screen">
       <Background particlesInteractive={false} />
       <BackArrow />
       <NavBar placement="panel" />
 
-      <Transition className="absolute inset-0">
+      <div className="absolute inset-0">
       <main className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 text-white shadow-2xl backdrop-blur-md sm:p-8">
         <div className="mx-auto max-w-5xl">
           <header className="mx-auto mb-12 max-w-2xl text-center">
             <p className="font-semibold mb-2 text-4xl uppercase tracking-[0.13em] text-cyan-200/80">
-              À propos
+              {t('about.title')}
             </p>
             <p className="mt-6 leading-relaxed text-slate-300">
-              Étudiant de 22 ans français qui aime toucher à tout.
+              {t('about.intro')}
             </p>
           </header>
 
@@ -59,7 +60,7 @@ function About() {
                     </svg>
                   </div>
                   <div>
-                    <h2 className="card-title text-xl">Langages & technologies</h2>
+                    <h2 className="card-title text-xl">{t('about.skillsTitle')}</h2>
                   </div>
                 </div>
 
@@ -67,7 +68,7 @@ function About() {
 
                 <div className="flex flex-col items-start gap-3">
                   {skills.map((skill) => (
-                    <SkillBadge key={skill} label={skill} />
+                    <SkillBadge key={skill} label={t(skill)} />
                   ))}
                 </div>
               </div>
@@ -84,7 +85,7 @@ function About() {
                     </svg>
                   </div> 
                   <div>
-                    <h2 className="card-title text-xl">Infrastructure & réseaux</h2>
+                    <h2 className="card-title text-xl">{t('about.infrastructureTitle')}</h2>
                   </div>
                 </div>
 
@@ -92,7 +93,7 @@ function About() {
 
                 <div className="flex flex-col items-start gap-3">
                   {infrastructure.map((item) => (
-                    <SkillBadge key={item} label={item} />
+                    <SkillBadge key={item} label={t(item)} />
                   ))}
                 </div>
               </div>
@@ -100,15 +101,15 @@ function About() {
           </div>
             <section className="card rounded-3xl border border-white/10 bg-slate-900/45 shadow-[0_18px_50px_rgba(15,23,42,0.35)] backdrop-blur-xl">
               <div className="card-body items-start p-6 sm:p-8">
-                <h2 className="-ml-2 -mt-2 text-xl font-semibold text-cyan-200/80">Ce que j'aime faire</h2>
-                <p className="mt-3 leading-relaxed text-slate-300">Essayer de nouvelle fonctionnalités à implemtés sur mon serveur ou simplement coder des petits <strong> projets insolite</strong> retrouvable sur mon <a href="https://github.com/vspaike" className="text-cyan-200/80"><strong>Github</strong></a>.</p>
-                <p className="mt-3 leading-relaxed text-slate-300">Apprendre la <strong>mécanique</strong> pour réparer/entretenir ma voiture et ma moto, accesoirement jouer à des jeux vidéos mais surtout faire du <strong>sport</strong>, en salle, des randonnées principalement en hautes montagnes</p>
-                <p className="mt-3 leading-relaxed text-slate-300">La <strong>curiosité</strong> est mon vilant défaut.</p>
+                <h2 className="-ml-2 -mt-2 text-xl font-semibold text-cyan-200/80">{t('about.hobbiesTitle')}</h2>
+                <p className="mt-3 leading-relaxed text-slate-300">{t('about.hobbies.beforeLink')}<a href="https://github.com/vspaike" className="text-cyan-200/80"><strong>{t('about.hobbies.github')}</strong></a>{t('about.hobbies.afterLink')}</p>
+                <p className="mt-3 leading-relaxed text-slate-300">{t('about.hobbies.life')}</p>
+                <p className="mt-3 leading-relaxed text-slate-300">{t('about.hobbies.curiosity')}</p>
               </div>
             </section>
         </div>
       </main>
-      </Transition>
+      </div>
     </div>
   );
 }

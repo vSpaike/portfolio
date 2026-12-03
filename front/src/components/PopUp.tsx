@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Popup } from 'reactjs-popup';
+import { useTranslation } from 'react-i18next';
 import profileImage from '../assets/sid.png';
 
 type PopUpProps = {
@@ -8,6 +9,7 @@ type PopUpProps = {
 };
 
 function PopUp({ isOpen, onClose }: PopUpProps) {
+    const { t } = useTranslation();
     const [isClosing, setIsClosing] = useState(false);
     const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -69,26 +71,26 @@ function PopUp({ isOpen, onClose }: PopUpProps) {
                         <div className="h-28 w-25 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-neutral-800">
                             <img
                                 src={profileImage}
-                                alt="Photo de profil"
+                                alt={t('popup.profileAlt')}
                                 className="h-full w-full object-cover"
                             />
                         </div>
                         <h2 id="home-popup-title" className="text-3xl font-semibold tracking-wide text-neutral-100">
-                            Salut !
+                            {t('popup.title')}
                         </h2>
                     </div>
                     <p className="mt-5 w-full text-base leading-relaxed text-neutral-300">
-                        Voici mon terrain de jeu, n'hésitez pas à explorer ou simplement profiter de l'animation 
+                        {t('popup.description')}
                     </p>
                 </div>
                 <div className="relative flex justify-center pb-6">
                     <button
                         type="button"
                         onClick={closePopup}
-                        aria-label="Fermer la fenêtre"
+                        aria-label={t('popup.close')}
                         className="rounded-full border border-white/15 bg-slate-800/70 px-6 py-2 text-sm font-medium text-slate-100 shadow-none transition-colors hover:border-white/25 hover:bg-slate-700"
                     >
-                        Fermer
+                        {t('popup.close')}
                     </button>
                 </div>
             </div>

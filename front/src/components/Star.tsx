@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, type RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Vec3, type Camera, type Mesh } from 'ogl';
 
 interface StarProps {
@@ -15,13 +16,15 @@ interface StarProps {
 const Star: React.FC<StarProps> = ({
   position,
   size = 22,
-  title = "Etoile interactive",
+  title,
   onClick,
   particlesMeshRef,
   cameraRef,
   containerRef,
   background = 'rgba(255,255,255,1) 0%, rgba(255,244,196,0.95) 45%, rgba(255,232,120,0.5) 70%, rgba(255,232,120,0) 100%'
 }) => {
+  const { t } = useTranslation();
+  const accessibleTitle = title ?? t('home.starDefault');
   const starRef = useRef<HTMLButtonElement>(null);
   const [x, y, z] = position;
   const localPosRef = useRef(new Vec3(x, y, z));
@@ -85,8 +88,8 @@ const Star: React.FC<StarProps> = ({
     <button
       ref={starRef}
       type="button"
-      aria-label={title}
-      title={title}
+      aria-label={accessibleTitle}
+      title={accessibleTitle}
       onClick={onClick}
       style={{
         position: 'absolute',

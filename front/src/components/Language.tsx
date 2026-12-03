@@ -1,10 +1,17 @@
+import { useTranslation } from 'react-i18next';
+
 function Language() {
+  const { i18n, t } = useTranslation();
+  const isFrench = i18n.resolvedLanguage === 'fr';
+
   return (
     <button
       type="button"
-      aria-label="Changer la langue"
-      title="Sélection de la langue bientôt disponible"
-      className="btn btn-ghost flex h-12 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-5 text-sm font-semibold text-white/80 backdrop-blur-md hover:border-white/30 hover:bg-white/10"
+      aria-label={isFrench ? t('language.switchToEnglish') : t('language.switchToFrench')}
+      onClick={() => {
+        void i18n.changeLanguage(isFrench ? 'en' : 'fr');
+      }}
+      className="btn btn-ghost flex h-12 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-5 text-sm font-semibold text-white/80 backdrop-blur-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-cyan-200/50 hover:bg-cyan-300/10 hover:text-cyan-100 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60"
     >
       <svg
         aria-hidden="true"
@@ -20,7 +27,7 @@ function Language() {
           strokeLinecap="round"
         />
       </svg>
-      <span>FR</span>
+      <span>{isFrench ? 'FR' : 'EN'}</span>
     </button>
   );
 }
