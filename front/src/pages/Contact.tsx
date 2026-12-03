@@ -67,6 +67,7 @@ function Contact(){
 
     const onSubmit: NonNullable<ComponentProps<"form">["onSubmit"]> = async (event) => {
         event.preventDefault()
+        const form = event.currentTarget
         if (!captchaToken) {
             setResult(t('contact.captchaRequired'))
             return
@@ -102,6 +103,7 @@ function Contact(){
             setResult(t('contact.networkError'))
         } finally {
             setIsSubmitting(false)
+            form.reset()
             setCaptchaToken("")
             captchaRef.current?.resetCaptcha()
         }
