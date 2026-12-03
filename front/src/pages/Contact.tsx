@@ -67,6 +67,7 @@ function Contact(){
 
     const onSubmit: NonNullable<ComponentProps<"form">["onSubmit"]> = async (event) => {
         event.preventDefault()
+        const form = event.currentTarget
         if (!captchaToken) {
             setResult("Veuillez valider le captcha avant l’envoi.")
             return
@@ -102,6 +103,7 @@ function Contact(){
             setResult("Impossible d’envoyer le message. Vérifiez votre connexion et réessayez.")
         } finally {
             setIsSubmitting(false)
+            form.reset()
             setCaptchaToken("")
             captchaRef.current?.resetCaptcha()
         }
