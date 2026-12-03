@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 type CardElement = {
     img: string;
     alt_img?: string;
@@ -10,6 +12,7 @@ type CardElement = {
 }
 
 function Card(elements: CardElement) {
+    const { t } = useTranslation();
     const actionButtonClass = "btn border border-slate-300 bg-white text-slate-900";
 
     const badges = elements.list_badge.map((badge, index) =>
@@ -56,7 +59,7 @@ function Card(elements: CardElement) {
                                 type="button"
                                 disabled
                                 className={`${actionButtonClass} cursor-not-allowed rounded-xl opacity-50 hover:bg-white`}
-                                aria-label="Lien indisponible"
+                                aria-label={t('common.unavailableLink')}
                             >
                                 <img src={elements.img_button} alt="" className="h-5 w-5 object-contain" />
                             </button>

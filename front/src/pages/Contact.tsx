@@ -1,12 +1,12 @@
 import { useRef, useState, type ComponentProps } from "react"
 import HCaptcha from "@hcaptcha/react-hcaptcha"
+import { useTranslation } from "react-i18next"
 
 import Background from "../components/Background"
 import BackArrow from "../components/BackArrow"
 import NavBar from "../components/NavBar"
-import Transition from "../components/Transition"
 
-function InputMail(){
+function InputMail({ label, hint }: { label: string; hint: string }){
     return(
     <div className="w-full space-y-2">
     <label className="input validator w-full rounded-xl bg-white/5 text-white border border-white/15 focus-within:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300/20">
@@ -22,24 +22,23 @@ function InputMail(){
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </g>
         </svg>
-        <input className="w-full bg-transparent text-white placeholder:text-white/45" type="email" name="email" placeholder="john.doe@example.com" aria-label="Adresse e-mail" autoComplete="email" maxLength={254} required />
-    </label><div className="validator-hint text-xs text-cyan-100/70">Enter valid email address</div>
+        <input className="w-full bg-transparent text-white placeholder:text-white/45" type="email" name="email" placeholder="john.doe@example.com" aria-label={label} autoComplete="email" maxLength={254} required />
+    </label><div className="validator-hint text-xs text-cyan-100/70">{hint}</div>
     </div>
     )
 }
 
 
-function InputValidation({ typeInput, name }: {typeInput: string; name: string}){
-    const isTextArea = typeInput === "Texte"
+function InputValidation({ label, name, multiline = false }: { label: string; name: string; multiline?: boolean }){
     return(
         <div className="w-full space-y-2">
-        {isTextArea ? (
+        {multiline ? (
             <textarea
                 className="textarea validator min-h-40 w-full resize-y rounded-xl bg-white/5 text-white placeholder:text-white/45 border border-white/15 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/20"
                 name={name}
                 required
-                placeholder={typeInput}
-                aria-label={typeInput}
+                placeholder={label}
+                aria-label={label}
                 minLength={10}
                 maxLength={5000}
             />
@@ -49,8 +48,8 @@ function InputValidation({ typeInput, name }: {typeInput: string; name: string})
                 name={name}
                 className="input validator w-full rounded-xl bg-white/5 text-white placeholder:text-white/45 border border-white/15 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/20"
                 required
-                placeholder={typeInput}
-                aria-label={typeInput}
+                placeholder={label}
+                aria-label={label}
                 minLength={2}
                 maxLength={100}
             />
@@ -60,6 +59,7 @@ function InputValidation({ typeInput, name }: {typeInput: string; name: string})
 }
 
 function Contact(){
+    const { t } = useTranslation()
     const [result, setResult] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [captchaToken, setCaptchaToken] = useState("")
@@ -68,13 +68,13 @@ function Contact(){
     const onSubmit: NonNullable<ComponentProps<"form">["onSubmit"]> = async (event) => {
         event.preventDefault()
         if (!captchaToken) {
-            setResult("Veuillez valider le captcha avant l’envoi.")
+            setResult(t('contact.captchaRequired'))
             return
         }
 
         const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
         if (!accessKey) {
-            setResult("Le formulaire de contact n’est pas configuré.")
+            setResult(t('contact.notConfigured'))
             return
         }
 
@@ -96,10 +96,10 @@ function Contact(){
                 data.success === true
 
             setResult(response.ok && succeeded
-                ? "Message envoyé."
-                : "L’envoi a échoué. Veuillez réessayer.")
+                ? t('contact.sent')
+                : t('contact.sendFailed'))
         } catch {
-            setResult("Impossible d’envoyer le message. Vérifiez votre connexion et réessayez.")
+            setResult(t('contact.networkError'))
         } finally {
             setIsSubmitting(false)
             setCaptchaToken("")
@@ -115,24 +115,24 @@ function Contact(){
             />
             <BackArrow />
             <NavBar placement="panel" />
-            <Transition className="absolute inset-0">
+            <div className="absolute inset-0">
             <div className="absolute inset-6 overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/55 p-6 shadow-2xl backdrop-blur-md text-white">
                 <h2 className="tracking-[0.13em] mb-2 text-center text-4xl font-semibold text-cyan-200/80">
-                    Contact
+                    {t('contact.title')}
                 </h2>
                 <p className="mb-12 text-center text-md text-white">
-                    Si vous souhaitez m'envoyer un message : 
+                    {t('contact.intro')}
                 </p>
                 <form className="mx-auto flex max-w-4xl flex-col gap-6" onSubmit={onSubmit}>
                     <div className="grid gap-6 md:grid-cols-[0.85fr_1.15fr]">
                         <div className="md:w-[92%]">
-                            <InputValidation typeInput="Nom" name="name" />
+                            <InputValidation label={t('contact.name')} name="name" />
                         </div>
-                        <InputMail />
+                        <InputMail label={t('common.email')} hint={t('common.emailHint')} />
                     </div>
                     <div className="grid gap-6">
-                        <InputValidation typeInput="Sujet" name="subject" />
-                        <InputValidation typeInput="Texte" name="message" />
+                        <InputValidation label={t('contact.subject')} name="subject" />
+                        <InputValidation label={t('contact.message')} name="message" multiline />
                     </div>
                     <HCaptcha
                         ref={captchaRef}
@@ -146,7 +146,7 @@ function Contact(){
                         onExpire={() => setCaptchaToken("")}
                         onError={() => {
                             setCaptchaToken("")
-                            setResult("Le captcha n’a pas pu être chargé. Veuillez réessayer.")
+                            setResult(t('contact.captchaError'))
                         }}
                     />
                     <div className="flex justify-end">
@@ -155,7 +155,7 @@ function Contact(){
                             disabled={isSubmitting}
                             type="submit"
                         >
-                            {isSubmitting ? "Envoi…" : "Valider"}
+                            {isSubmitting ? t('contact.submitting') : t('contact.submit')}
                         </button>
                     </div>
                     <p className="text-center text-sm text-cyan-100/80" role="status" aria-live="polite">
@@ -163,7 +163,7 @@ function Contact(){
                     </p>
                 </form>
             </div>
-            </Transition>
+            </div>
             </div>
         </>
     )

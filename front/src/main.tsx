@@ -1,5 +1,6 @@
 import { Route, Routes, BrowserRouter } from 'react-router';
 import { createRoot } from 'react-dom/client';
+import './utils/i18n';
 import './main.css'
 
 import Home from './pages/Home.tsx'
