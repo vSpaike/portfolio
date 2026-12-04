@@ -75,7 +75,7 @@ void i18n.use(initReactI18next).init({
           portfolioTitle: 'Portfolio',
           portfolioDescription: 'My personal site to show my projects and technical skills.',
           todoTitle: 'Decentralized application (dApp) – Todo List',
-          todoDescription: 'Development of a decentralized to-do list on the Ethereum blockchain using Truffle, with smart contracts that require a cryptocurrency transaction for every interaction.',
+          todoDescription: 'Team development of a decentralized to-do list on the Ethereum blockchain using Truffle, with smart contracts that require a cryptocurrency transaction for every interaction.',
           blockchainAlt: 'Blockchain',
         },
         contact: {
@@ -167,7 +167,7 @@ void i18n.use(initReactI18next).init({
           portfolioTitle: 'Portfolio',
           portfolioDescription: 'Mon site personnel pour montrer mes projets et compétences techniques.',
           todoTitle: 'Application décentralisée (dApp) – Todo List',
-          todoDescription: "Développement d'une liste de tâches décentralisée sur la blockchain Ethereum via Truffle, intégrant des smart contracts où chaque interaction nécessite une transaction en cryptomonnaie.",
+          todoDescription: "Développement en équipe d'une todo list décentralisée sur la blockchain Ethereum via Truffle, intégrant des smart contracts où chaque interaction nécessite une transaction en cryptomonnaie.",
           blockchainAlt: 'Blockchain',
         },
         contact: {
